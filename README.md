@@ -1,63 +1,67 @@
 # 🧠 Customer Onboarding Agent (Local LLM Powered)
 
-A **Customer Onboarding Agent** that converts raw product documentation into a **personalized onboarding plan** based on a user’s role, experience level, and goal — powered by a **local Large Language Model using Ollama**.
+A **Customer Onboarding Agent** that transforms raw product documentation into a  
+🎯 **personalized, role-aware onboarding plan** — powered by a **local LLM using Ollama**.
 
-This project focuses on **cost-free, offline, and privacy-friendly AI**, avoiding paid API dependencies while keeping the architecture scalable and clean.
+This project is designed to be **privacy-first, cost-free, offline**, and **cleanly architected** for real-world use.
 
 ---
 
 ## 🚀 Project Overview
 
-Modern products come with extensive documentation, which often overwhelms new users. This project solves that problem by:
+Modern SaaS products often overwhelm new users with long documentation.
 
-- Compressing long product documentation
-- Understanding user profiles (role, experience, goal)
-- Generating a **clear, step-by-step onboarding plan**
-- Running **entirely on a local machine** using an open-source LLM
+This project solves that by:
+
+- 📄 Ingesting raw product documentation  
+- 👤 Understanding the user’s **role, experience, and goal**  
+- 🧠 Generating a **clear, step-by-step onboarding roadmap**  
+- 📴 Running **entirely offline** using an open-source LLM  
+
+No API keys. No billing. No token limits.
 
 ---
 
 ## ✨ Key Features
 
 - 🧩 Personalized onboarding plans  
-- 📄 Accepts raw product documentation  
+- 📘 Handles long and unstructured documentation  
 - 👤 User-aware responses (role, experience, goal)  
-- ⚡ Runs offline (no API calls)  
-- 🔐 No API keys, no quotas, no billing risk  
-- 🖥️ Simple UI built with Streamlit  
-- 🧠 Powered by Mistral LLM via Ollama  
+- ⚡ Fully offline execution  
+- 🔐 Privacy-first (data never leaves your machine)  
+- 🖥️ Streamlit-based UI  
+- 🧠 Local inference via **Ollama (Mistral)**  
 
 ---
 
 ## 🏗️ Architecture Overview
 
-User (UI)
-↓
-Streamlit App (app.py)
-↓
+```text
+User
+ ↓
+Streamlit UI (app.py)
+ ↓
 Document Processing (document_loader.py)
-↓
+ ↓
 Prompt Construction (prompts.py)
-↓
+ ↓
 LLM Interface (onboarding_agent.py)
-↓
-Ollama Local Model (Mistral)
+ ↓
+Local LLM via Ollama (Mistral)
 
-The LLM is fully abstracted behind a single function, making it easy to switch providers in the future.
 
 ---
 
 ## 📂 Project Structure
 
 CustomerOnboardingAgent/
-│
-├── app.py # Streamlit UI and app logic
-├── onboarding_agent.py # LLM interaction (Ollama)
-├── document_loader.py # Document chunking / context prep
-├── prompts.py # Prompt templates
+├── app.py                  # Streamlit UI & app logic
+├── onboarding_agent.py     # LLM interface (Ollama)
+├── document_loader.py      # Document chunking & context prep
+├── prompts.py              # Prompt templates
 ├── data/
-│ └── sample_docs.txt # Example documentation
-├── .env # Environment variables (optional)
+│   └── sample_docs.txt     # Example documentation
+├── .env                    # Environment variables (optional)
 ├── requirements.txt
 └── README.md
 
